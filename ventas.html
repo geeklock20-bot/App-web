@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Ventas - Repuestos GSM</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at top left, rgba(251, 146, 60, 0.15), transparent 25%),
+                        radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.18), transparent 22%),
+                        #020617;
+            color: #e2e8f0;
+        }
+
+        .dashboard-container {
+            min-height: 100vh;
+            background: rgba(8, 23, 49, 0.88);
+            backdrop-filter: blur(12px);
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(154, 52, 18, 0.95), rgba(234, 88, 12, 0.95));
+            color: #e0f2fe;
+            padding: 24px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 18px 70px rgba(251, 146, 60, 0.25);
+            border-bottom: 1px solid rgba(251, 146, 60, 0.25);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            margin: 0;
+            color: #e0f2fe;
+            letter-spacing: 0.08em;
+            text-shadow: 0 0 18px rgba(251, 146, 60, 0.45);
+        }
+
+        header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        header .user-info p {
+            margin: 0;
+            font-size: 15px;
+            color: #c7d2fe;
+        }
+
+        header .user-email {
+            font-weight: 700;
+            color: #bde0fe;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #fb923c, #ea580c);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 12px 22px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 12px 30px rgba(251, 146, 60, 0.25);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 35px rgba(251, 146, 60, 0.35);
+        }
+
+        main {
+            padding: 42px 30px 60px;
+        }
+
+        .products-section {
+            max-width: 1250px;
+            margin: 0 auto;
+            backdrop-filter: blur(12px);
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: #fed7aa;
+            margin-bottom: 30px;
+            border-bottom: 3px solid rgba(251, 146, 60, 0.5);
+            padding-bottom: 10px;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            text-shadow: 0 0 18px rgba(251, 146, 60, 0.2);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: linear-gradient(180deg, rgba(8, 11, 30, 0.96), rgba(15, 23, 42, 0.98));
+            border: 1px solid rgba(251, 146, 60, 0.22);
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 15px 40px rgba(14, 23, 64, 0.25);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(251, 146, 60, 0.65);
+            box-shadow: 0 20px 54px rgba(251, 146, 60, 0.18);
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+            text-shadow: 0 0 16px rgba(251, 146, 60, 0.18);
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #c7d2fe;
+            margin-bottom: 16px;
+            min-height: 50px;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fed7aa;
+            margin-bottom: 16px;
+            text-shadow: 0 0 12px rgba(251, 146, 60, 0.25);
+        }
+
+        .product-stock {
+            font-size: 13px;
+            color: #34d399;
+            margin-bottom: 18px;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #fed7aa, #fb923c);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 12px 30px rgba(251, 146, 60, 0.28);
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 18px 34px rgba(251, 146, 60, 0.35);
+        }
+
+        .btn-add-cart:disabled {
+            background: rgba(148, 163, 184, 0.35);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .admin-panel {
+            background: rgba(13, 30, 60, 0.92);
+            border: 1px solid rgba(251, 146, 60, 0.24);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 18px 48px rgba(14, 29, 66, 0.28);
+        }
+
+        .admin-panel h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fed7aa;
+            margin-bottom: 12px;
+            font-size: 24px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-shadow: 0 0 16px rgba(251, 146, 60, 0.22);
+        }
+
+        .admin-panel p {
+            color: #cbd5e1;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .admin-summary {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .admin-summary div {
+            flex: 1;
+            min-width: 140px;
+            background: rgba(251, 146, 60, 0.08);
+            border: 1px solid rgba(251, 146, 60, 0.14);
+            padding: 14px 16px;
+            border-radius: 16px;
+            color: #e2e8f0;
+        }
+
+        .admin-summary strong {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 6px;
+            color: #fed7aa;
+        }
+
+        .sales-chart-container {
+            position: relative;
+            width: 100%;
+            min-height: 240px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(251, 146, 60, 0.18);
+            border-radius: 18px;
+            padding: 18px;
+        }
+
+        .sales-chart-legend {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .sales-chart-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        .sales-chart-legend span::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            display: inline-block;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #60a5fa, #7c3aed);
+        }
+
+        .admin-hidden {
+            display: none;
+        }
+
+        .admin-alert {
+            color: #f8fafc;
+            background: rgba(248, 113, 113, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.22);
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .cart-toggle-btn {
+            right: 30px;
+            bottom: 30px;
+            width: 68px;
+            height: 68px;
+            background: radial-gradient(circle at top left, #fb923c, #ea580c);
+            color: white;
+            border: 1px solid rgba(251, 146, 60, 0.45);
+            border-radius: 50%;
+            box-shadow: 0 20px 40px rgba(251, 146, 60, 0.35);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1002;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cart-toggle-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 24px 48px rgba(251, 146, 60, 0.45);
+            background: radial-gradient(circle at top left, #fed7aa, #fb923c);
+        }
+
+        .cart-icon {
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #facc15;
+            color: #0f172a;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .cart-summary {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            background: rgba(8, 14, 42, 0.96);
+            padding: 28px;
+            border-radius: 24px;
+            box-shadow: 0 18px 60px rgba(10, 23, 63, 0.35);
+            min-width: 340px;
+            max-width: 420px;
+            max-height: 70vh;
+            overflow-y: auto;
+            z-index: 1001;
+            border: 1px solid rgba(251, 146, 60, 0.25);
+            backdrop-filter: blur(16px);
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .cart-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            margin: 0;
+            color: #e0f2fe;
+            text-shadow: 0 0 14px rgba(251, 146, 60, 0.2);
+        }
+
+        .cart-close-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(251, 146, 60, 0.2);
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 8px 20px rgba(251, 146, 60, 0.24);
+        }
+
+        .cart-close-btn:hover {
+            background: rgba(251, 146, 60, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-name {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 10px;
+        }
+
+        .cart-item-controls button {
+            width: 24px;
+            height: 24px;
+            border: none;
+            border-radius: 4px;
+            background: #e2e8f0;
+            color: #64748b;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .cart-item-controls button:hover {
+            background: #cbd5e1;
+        }
+
+        .cart-item-quantity {
+            min-width: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .cart-checkbox {
+            display: flex;
+            align-items: center;
+            margin-right: 12px;
+        }
+
+        .cart-checkbox input {
+            width: 18px;
+            height: 18px;
+            accent-color: #2563eb;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: #3b82f6;
+            min-width: 60px;
+            text-align: right;
+        }
+
+        .cart-select-all {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .cart-select-all input {
+            width: 18px;
+            height: 18px;
+            accent-color: #2563eb;
+        }
+
+        .cart-total {
+            border-top: 2px solid #3b82f6;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #1e293b;
+            text-align: center;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-clear-cart {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, #fb7185, #ef4444);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.25);
+        }
+
+        .btn-clear-cart:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 14px 32px rgba(239, 68, 68, 0.32);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .cart-summary {
+                bottom: 20px;
+                right: 20px;
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>🛒 Repuestos GSM - Catálogo</h1>
+            <div class="user-info">
+                <div>
+                    <p>Bienvenido,</p>
+                    <p class="user-email"><span id="user-name">Cargando...</span></p>
+                </div>
+                <button id="logout-btn" class="btn-secondary">Cerrar Sesión</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="products-section">
+                <h2 class="section-title">Productos Disponibles</h2>
+                <div class="products-grid" id="products-container">
+                    <!-- Los productos se cargarán aquí -->
+                </div>
+            </div>
+        </main>
+
+        <section id="admin-sales-panel" class="admin-panel admin-hidden">
+            <h2>Resumen de ventas</h2>
+            <p>Panel exclusivo para administradores. Aquí puedes ver cuánto se vendió y el comportamiento de ventas recientes.</p>
+            <div class="admin-summary">
+                <div>
+                    <strong>Total Vendido</strong>
+                    <span id="admin-total-sales">$0.00</span>
+                </div>
+                <div>
+                    <strong>Ventas Registradas</strong>
+                    <span id="admin-total-orders">0 ventas</span>
+                </div>
+                <div>
+                    <strong>Artículos vendidos</strong>
+                    <span id="admin-total-items">0 items</span>
+                </div>
+            </div>
+            <div class="sales-chart-container">
+                <div class="sales-chart-legend"><span>Ventas recientes</span></div>
+                <canvas id="sales-chart" width="380" height="220"></canvas>
+            </div>
+        </section>
+
+    </div>
+
+    <button id="cart-toggle-btn" class="cart-toggle-btn" aria-label="Abrir carrito">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cart-count">0</span>
+    </button>
+
+    <div class="cart-summary" id="cart-summary" style="display: none;">
+        <div class="cart-header">
+            <div class="cart-title">🛒 Carrito de Compras</div>
+            <button id="cart-close-btn" class="cart-close-btn" aria-label="Cerrar carrito">✕</button>
+        </div>
+        <div class="cart-select-all">
+            <label>
+                <input type="checkbox" id="select-all-checkbox" onchange="toggleSeleccionTodos(this.checked)"> Seleccionar todo
+            </label>
+            <span id="selected-count">0 seleccionados</span>
+        </div>
+        <div id="cart-items"></div>
+        <div class="cart-total">Total: S/<span id="cart-total">0.00</span></div>
+        <div class="cart-actions">
+            <button id="clear-cart-btn" class="btn-clear-cart">Vaciar Carrito</button>
+            <button id="checkout-btn" class="btn-add-cart">Comprar seleccionados</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import { getFirestore, collection, getDocs, doc, getDoc, addDoc, updateDoc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        // Configuración de Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBaaewML8LWcBDHJcIObWPXS0rILh3YNQk",
+            authDomain: "app-web-258d5.firebaseapp.com",
+            projectId: "app-web-258d5",
+            storageBucket: "app-web-258d5.firebasestorage.app",
+            messagingSenderId: "251780423491",
+            appId: "1:251780423491:web:960ff26417ea68807e19f6",
+            measurementId: "G-HGJHZNPLJP"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let carrito = [];
+        let cartOpen = false;
+        let isAdmin = false;
+
+        const adminEmails = [
+            'admin@repuestosgsm.com'
+        ];
+
+        // Verificar usuario logueado
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('user-name').textContent = user.displayName || user.email.split('@')[0];
+                cargarProductos();
+                await cargarPanelAdmin();
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Cerrar sesión
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            signOut(auth).then(() => {
+                console.log("Sesión cerrada");
+                window.location.href = 'index.html';
+            });
+        });
+
+        async function cargarProductos() {
+            try {
+                const productosRef = collection(db, 'products');
+                const querySnapshot = await getDocs(productosRef);
+                const productos = [];
+                
+                querySnapshot.forEach((doc) => {
+                    productos.push({ id: doc.id, ...doc.data() });
+                });
+
+                const container = document.getElementById('products-container');
+                container.innerHTML = '';
+
+                productos.forEach(producto => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    productCard.innerHTML = `
+                        <div class="product-name">${producto.name}</div>
+                        <div class="product-description">${producto.description || ''}</div>
+                        <div class="product-price">S/${producto.price.toFixed(2)}</div>
+                        <div class="product-stock">📦 ${producto.stock} en stock</div>
+                        <button class="btn-add-cart" onclick="agregarAlCarrito('${producto.id}', '${producto.name}', ${producto.price}, ${producto.stock})" ${producto.stock === 0 ? 'disabled' : ''}>
+                            Agregar al carrito
+                        </button>
+                    `;
+                    container.appendChild(productCard);
+                });
+            } catch (error) {
+                console.error('Error cargando productos:', error);
+                // Fallback to hardcoded products if Firestore fails
+                cargarProductosFallback();
+            }
+        }
+
+        async function cargarPanelAdmin() {
+            const panel = document.getElementById('admin-sales-panel');
+            const adminMessage = document.getElementById('admin-alert');
+            isAdmin = false;
+
+            try {
+                const userDoc = await getDoc(doc(db, 'usuarios', currentUser.uid));
+                const userData = userDoc.exists() ? userDoc.data() : {};
+                isAdmin = adminEmails.includes(currentUser.email) || userData.rol === 'admin';
+            } catch (error) {
+                console.error('Error verificando rol admin:', error);
+            }
+
+            if (isAdmin) {
+                panel.classList.remove('admin-hidden');
+                if (adminMessage) adminMessage.remove();
+                await cargarVentasAdmin();
+            } else {
+                document.querySelector('#admin-sales-panel')?.classList.add('admin-hidden');
+            }
+        }
+
+        async function cargarVentasAdmin() {
+            try {
+                const salesSnapshot = await getDocs(collection(db, 'sales'));
+                const sales = [];
+
+                salesSnapshot.forEach((doc) => {
+                    sales.push({ id: doc.id, ...doc.data() });
+                });
+
+                const totals = {
+                    total: 0,
+                    orders: sales.length,
+                    items: 0
+                };
+
+                const dayLabels = [];
+                const dayTotals = [];
+                const chartData = {};
+                const today = new Date();
+
+                for (let i = 6; i >= 0; i--) {
+                    const date = new Date(today);
+                    date.setDate(today.getDate() - i);
+                    const key = date.toISOString().slice(0, 10);
+                    chartData[key] = 0;
+                    dayLabels.push(key.slice(5));
+                }
+
+                sales.forEach((sale) => {
+                    const saleDate = sale.date?.toDate ? sale.date.toDate() : new Date(sale.date);
+                    const key = saleDate.toISOString().slice(0, 10);
+                    if (sale.items && Array.isArray(sale.items)) {
+                        totals.items += sale.items.reduce((sum, item) => sum + (item.quantity || 0), 0);
+                    }
+                    totals.total += Number(sale.total || 0);
+                    if (chartData[key] !== undefined) {
+                        chartData[key] += Number(sale.total || 0);
+                    }
+                });
+
+                Object.values(chartData).forEach(value => dayTotals.push(value));
+
+                document.getElementById('admin-total-sales').textContent = `$${totals.total.toFixed(2)}`;
+                document.getElementById('admin-total-orders').textContent = `${totals.orders} ventas`;
+                document.getElementById('admin-total-items').textContent = `${totals.items} items`;
+                renderSalesChart(dayLabels, dayTotals);
+            } catch (error) {
+                console.error('Error cargando ventas admin:', error);
+            }
+        }
+
+        function renderSalesChart(labels, totals) {
+            const canvas = document.getElementById('sales-chart');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const padding = 40;
+            const maxTotal = Math.max(...totals, 20);
+            const barWidth = (width - padding * 2) / totals.length * 0.65;
+
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#020617';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.strokeStyle = 'rgba(251, 146, 60, 0.18)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = padding + ((height - padding * 2) / 4) * i;
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(width - padding, y);
+                ctx.stroke();
+            }
+
+            labels.forEach((label, index) => {
+                const x = padding + ((width - padding * 2) / labels.length) * index + ((width - padding * 2) / labels.length - barWidth) / 2;
+                const barHeight = (totals[index] / maxTotal) * (height - padding * 2);
+                const y = height - padding - barHeight;
+
+                ctx.fillStyle = 'rgba(251, 146, 60, 0.82)';
+                ctx.fillRect(x, y, barWidth, barHeight);
+
+                ctx.fillStyle = '#fed7aa';
+                ctx.font = '12px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(label, x + barWidth / 2, height - padding + 16);
+
+                ctx.fillStyle = '#fb923c';
+                ctx.font = '11px Inter, sans-serif';
+                ctx.fillText(`$${totals[index].toFixed(0)}`, x + barWidth / 2, y - 8);
+            });
+        }
+
+        function cargarProductosFallback() {
+            const productosEjemplo = [
+                // Pantallas para teléfonos
+                { id: '1', name: "Pantalla LCD iPhone 13", description: "Pantalla OLED original de alta calidad", price: 150, stock: 15 },
+                { id: '2', name: "Pantalla Samsung Galaxy S21", description: "Pantalla AMOLED premium con Gorilla Glass", price: 120, stock: 12 },
+                { id: '3', name: "Pantalla iPhone 12", description: "Pantalla OLED Super Retina XDR", price: 130, stock: 18 },
+                { id: '4', name: "Pantalla Xiaomi Redmi Note 10", description: "Pantalla IPS LCD de 6.43 pulgadas", price: 45, stock: 25 },
+
+                // Pantallas de laptop
+                { id: '5', name: "Pantalla Laptop Dell 15.6\"", description: "Pantalla LED Full HD para Dell Inspiron", price: 85, stock: 8 },
+                { id: '6', name: "Pantalla Laptop HP 14\"", description: "Pantalla IPS HD para HP Pavilion", price: 75, stock: 10 },
+                { id: '7', name: "Pantalla Laptop Lenovo 13\"", description: "Pantalla Full HD para ThinkPad", price: 95, stock: 6 },
+
+                // Baterías para teléfonos
+                { id: '8', name: "Batería Samsung Galaxy S21", description: "Batería de larga duración 4000mAh", price: 45, stock: 25 },
+                { id: '9', name: "Batería iPhone 13", description: "Batería original Apple 3095mAh", price: 55, stock: 20 },
+                { id: '10', name: "Batería Xiaomi Redmi Note 10", description: "Batería de alta capacidad 5000mAh", price: 25, stock: 35 },
+                { id: '11', name: "Batería Huawei P40", description: "Batería de 3800mAh con carga rápida", price: 35, stock: 15 },
+
+                // Baterías de laptop
+                { id: '12', name: "Batería Laptop Dell Inspiron", description: "Batería de 6 celdas para Dell Inspiron 15", price: 65, stock: 12 },
+                { id: '13', name: "Batería Laptop HP Pavilion", description: "Batería de litio-ion 3 celdas", price: 55, stock: 18 },
+
+                // Cargadores y cables
+                { id: '14', name: "Cargador Rápido USB-C 20W", description: "Cargador rápido compatible con múltiples dispositivos", price: 18, stock: 40 },
+                { id: '15', name: "Cargador iPhone 18W", description: "Cargador original Apple con USB-C", price: 25, stock: 30 },
+                { id: '16', name: "Cargador Samsung 25W", description: "Cargador rápido con Power Delivery", price: 22, stock: 35 },
+                { id: '17', name: "Cable USB-C 2m", description: "Cable de carga rápida compatible", price: 12, stock: 50 },
+                { id: '18', name: "Cable Lightning 1m", description: "Cable certificado Apple", price: 18, stock: 35 },
+                { id: '19', name: "Adaptador multi-puerto USB-C", description: "Adaptador con HDMI, USB y Ethernet", price: 22, stock: 30 },
+
+                // Accesorios
+                { id: '20', name: "Protector de pantalla cristal", description: "Cristal templado 9H para iPhone", price: 8, stock: 100 },
+                { id: '21', name: "Funda silicona iPhone", description: "Funda resistente a caídas", price: 15, stock: 40 },
+                { id: '22', name: "Auriculares Bluetooth", description: "Calidad de audio premium con cancelación de ruido", price: 65, stock: 20 },
+                { id: '23', name: "Teclado Bluetooth", description: "Teclado inalámbrico para smartphone y tablet", price: 35, stock: 15 }
+            ];
+
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            productosEjemplo.forEach(producto => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-name">${producto.name}</div>
+                    <div class="product-description">${producto.description}</div>
+                    <div class="product-price">S/${producto.price.toFixed(2)}</div>
+                    <div class="product-stock">📦 ${producto.stock} en stock</div>
+                    <button class="btn-add-cart" onclick="agregarAlCarrito('${producto.id}', '${producto.name}', ${producto.price}, ${producto.stock})" ${producto.stock === 0 ? 'disabled' : ''}>
+                        Agregar al carrito
+                    </button>
+                `;
+                container.appendChild(productCard);
+            });
+        }
+        
+
+        window.agregarAlCarrito = function(id, nombre, precio, stock) {
+            // Check if already in cart
+            const itemExistente = carrito.find(item => item.id === id);
+            
+            if (itemExistente) {
+                if (itemExistente.cantidad < stock) {
+                    itemExistente.cantidad++;
+                } else {
+                    alert(`No hay suficiente stock. Solo ${stock} disponibles.`);
+                    return;
+                }
+            } else {
+                if (stock > 0) {
+                    carrito.push({ id, nombre, precio, cantidad: 1, stock, selected: true });
+                } else {
+                    alert('Producto sin stock');
+                    return;
+                }
+            }
+            
+            cartOpen = true;
+            actualizarCarrito();
+            document.getElementById('cart-summary').style.display = 'block';
+            mostrarNotificacion(`${nombre} agregado al carrito`);
+        };
+
+        function actualizarCarrito() {
+            const total = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+            const cantidadTotal = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+
+            document.getElementById('cart-count').textContent = cantidadTotal;
+
+            if (carrito.length === 0) {
+                cartOpen = false;
+                document.getElementById('cart-summary').style.display = 'none';
+            }
+
+            const selectedCount = carrito.filter(item => item.selected).reduce((sum, item) => sum + item.cantidad, 0);
+            document.getElementById('selected-count').textContent = `${selectedCount} seleccionados`;
+            document.getElementById('select-all-checkbox').checked = carrito.length > 0 && carrito.every(item => item.selected);
+
+            const cartItemsHTML = carrito.map((item, index) => `
+                <div class="cart-item">
+                    <label class="cart-checkbox">
+                        <input type="checkbox" ${item.selected ? 'checked' : ''} onchange="toggleSeleccion(${index}, this.checked)">
+                    </label>
+                    <div class="cart-item-name">${item.nombre}</div>
+                    <div class="cart-item-controls">
+                        <button onclick="cambiarCantidad(${index}, -1)">-</button>
+                        <span class="cart-item-quantity">${item.cantidad}</span>
+                        <button onclick="cambiarCantidad(${index}, 1)" ${item.cantidad >= item.stock ? 'disabled' : ''}>+</button>
+                    </div>
+                    <div class="cart-item-price">S/${(item.precio * item.cantidad).toFixed(2)}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('cart-items').innerHTML = cartItemsHTML;
+            document.getElementById('cart-total').textContent = total.toFixed(2);
+
+            if (cartOpen && carrito.length > 0) {
+                document.getElementById('cart-summary').style.display = 'block';
+            }
+        }
+
+        function toggleCarrito() {
+            const cartSummary = document.getElementById('cart-summary');
+            cartOpen = !cartOpen;
+            cartSummary.style.display = cartOpen && carrito.length > 0 ? 'block' : 'none';
+        }
+
+        function cerrarCarrito() {
+            const cartSummary = document.getElementById('cart-summary');
+            cartOpen = false;
+            cartSummary.style.display = 'none';
+        }
+
+        window.toggleSeleccion = function(index, checked) {
+            carrito[index].selected = checked;
+            actualizarCarrito();
+        };
+
+        window.toggleSeleccionTodos = function(checked) {
+            carrito = carrito.map(item => ({ ...item, selected: checked }));
+            actualizarCarrito();
+        };
+
+        window.cambiarCantidad = function(index, cambio) {
+            const item = carrito[index];
+            const nuevaCantidad = item.cantidad + cambio;
+
+            if (nuevaCantidad <= 0) {
+                // Remover item del carrito si cantidad llega a 0
+                carrito.splice(index, 1);
+            } else if (nuevaCantidad <= item.stock) {
+                item.cantidad = nuevaCantidad;
+            } else {
+                alert(`No hay suficiente stock. Solo ${item.stock} disponibles.`);
+                return;
+            }
+
+            actualizarCarrito();
+        };
+
+        function vaciarCarrito() {
+            if (carrito.length === 0) {
+                return;
+            }
+            if (confirm('¿Deseas vaciar el carrito?')) {
+                carrito = [];
+                actualizarCarrito();
+            }
+        }
+
+        // Función para mostrar notificaciones sutiles
+        function mostrarNotificacion(mensaje) {
+            // Crear elemento de notificación
+            const notificacion = document.createElement('div');
+            notificacion.textContent = mensaje;
+            notificacion.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: #10b981;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                z-index: 1001;
+                font-weight: 500;
+                animation: slideIn 0.3s ease-out;
+            `;
+
+            document.body.appendChild(notificacion);
+
+            // Animación de entrada
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Remover notificación después de 3 segundos
+            setTimeout(() => {
+                notificacion.style.animation = 'slideOut 0.3s ease-in';
+                setTimeout(() => {
+                    if (notificacion.parentNode) {
+                        notificacion.parentNode.removeChild(notificacion);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        async function checkout() {
+            const selectedItems = carrito.filter(item => item.selected);
+            if (selectedItems.length === 0) {
+                alert('Selecciona al menos un producto para comprar.');
+                return;
+            }
+
+            try {
+                const total = selectedItems.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+                
+                // Create sale document
+                const saleData = {
+                    userId: currentUser.uid,
+                    userEmail: currentUser.email,
+                    total: total,
+                    date: new Date(),
+                    items: selectedItems.map(item => ({
+                        productId: item.id,
+                        name: item.nombre,
+                        quantity: item.cantidad,
+                        price: item.precio
+                    }))
+                };
+                
+                await addDoc(collection(db, 'sales'), saleData);
+                
+                // Update product stock
+                for (const item of selectedItems) {
+                    const productRef = doc(db, 'products', item.id);
+                    const productDoc = await getDoc(productRef);
+                    if (productDoc.exists()) {
+                        const currentStock = productDoc.data().stock;
+                        await updateDoc(productRef, {
+                            stock: currentStock - item.cantidad
+                        });
+                    }
+                }
+                
+                alert('✅ Compra realizada exitosamente');
+                carrito = carrito.filter(item => !item.selected);
+                actualizarCarrito();
+                cargarProductos(); // Reload products to update stock
+                
+            } catch (error) {
+                console.error('Error en checkout:', error);
+                alert('Error al procesar la compra');
+            }
+        }
+
+        // Event listener for checkout button
+        document.getElementById('checkout-btn').addEventListener('click', checkout);
+
+        // Event listener for clear cart button
+        document.getElementById('clear-cart-btn').addEventListener('click', vaciarCarrito);
+
+        // Event listener for cart close button
+        document.getElementById('cart-close-btn').addEventListener('click', cerrarCarrito);
+
+        // Event listener for cart toggle button
+        document.getElementById('cart-toggle-btn').addEventListener('click', toggleCarrito);
+    </script>
+</body>
+</html>

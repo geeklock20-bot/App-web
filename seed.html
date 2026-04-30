@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seed Products - Repuestos GSM</title>
+</head>
+<body>
+    <h1>Seed Products</h1>
+    <button id="seed-btn">Seed Products</button>
+    <div id="status"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBaaewML8LWcBDHJcIObWPXS0rILh3YNQk",
+            authDomain: "app-web-258d5.firebaseapp.com",
+            projectId: "app-web-258d5",
+            storageBucket: "app-web-258d5.firebasestorage.app",
+            messagingSenderId: "251780423491",
+            appId: "1:251780423491:web:960ff26417ea68807e19f6",
+            measurementId: "G-HGJHZNPLJP"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const products = [
+            // Pantallas para teléfonos
+            {
+                name: "Pantalla LCD iPhone 13",
+                description: "Pantalla OLED original de alta calidad",
+                price: 150.0,
+                stock: 15,
+                imageUrl: "https://example.com/pantalla-iphone13.jpg"
+            },
+            {
+                name: "Pantalla Samsung Galaxy S21",
+                description: "Pantalla AMOLED premium con Gorilla Glass",
+                price: 120.0,
+                stock: 12,
+                imageUrl: "https://example.com/pantalla-s21.jpg"
+            },
+            {
+                name: "Pantalla iPhone 12",
+                description: "Pantalla OLED Super Retina XDR",
+                price: 130.0,
+                stock: 18,
+                imageUrl: "https://example.com/pantalla-iphone12.jpg"
+            },
+            {
+                name: "Pantalla Xiaomi Redmi Note 10",
+                description: "Pantalla IPS LCD de 6.43 pulgadas",
+                price: 45.0,
+                stock: 25,
+                imageUrl: "https://example.com/pantalla-redmi.jpg"
+            },
+
+            // Pantallas de laptop
+            {
+                name: "Pantalla Laptop Dell 15.6\"",
+                description: "Pantalla LED Full HD para Dell Inspiron",
+                price: 85.0,
+                stock: 8,
+                imageUrl: "https://example.com/pantalla-dell.jpg"
+            },
+            {
+                name: "Pantalla Laptop HP 14\"",
+                description: "Pantalla IPS HD para HP Pavilion",
+                price: 75.0,
+                stock: 10,
+                imageUrl: "https://example.com/pantalla-hp.jpg"
+            },
+            {
+                name: "Pantalla Laptop Lenovo 13\"",
+                description: "Pantalla Full HD para ThinkPad",
+                price: 95.0,
+                stock: 6,
+                imageUrl: "https://example.com/pantalla-lenovo.jpg"
+            },
+
+            // Baterías para teléfonos
+            {
+                name: "Batería Samsung Galaxy S21",
+                description: "Batería de larga duración 4000mAh",
+                price: 45.0,
+                stock: 25,
+                imageUrl: "https://example.com/bateria-s21.jpg"
+            },
+            {
+                name: "Batería iPhone 13",
+                description: "Batería original Apple 3095mAh",
+                price: 55.0,
+                stock: 20,
+                imageUrl: "https://example.com/bateria-iphone13.jpg"
+            },
+            {
+                name: "Batería Xiaomi Redmi Note 10",
+                description: "Batería de alta capacidad 5000mAh",
+                price: 25.0,
+                stock: 35,
+                imageUrl: "https://example.com/bateria-redmi.jpg"
+            },
+            {
+                name: "Batería Huawei P40",
+                description: "Batería de 3800mAh con carga rápida",
+                price: 35.0,
+                stock: 15,
+                imageUrl: "https://example.com/bateria-huawei.jpg"
+            },
+
+            // Baterías de laptop
+            {
+                name: "Batería Laptop Dell Inspiron",
+                description: "Batería de 6 celdas para Dell Inspiron 15",
+                price: 65.0,
+                stock: 12,
+                imageUrl: "https://example.com/bateria-dell-laptop.jpg"
+            },
+            {
+                name: "Batería Laptop HP Pavilion",
+                description: "Batería de litio-ion 3 celdas",
+                price: 55.0,
+                stock: 18,
+                imageUrl: "https://example.com/bateria-hp-laptop.jpg"
+            },
+
+            // Cargadores y cables
+            {
+                name: "Cargador Rápido USB-C 20W",
+                description: "Cargador rápido compatible con múltiples dispositivos",
+                price: 18.0,
+                stock: 40,
+                imageUrl: "https://example.com/cargador-usbc-20w.jpg"
+            },
+            {
+                name: "Cargador iPhone 18W",
+                description: "Cargador original Apple con USB-C",
+                price: 25.0,
+                stock: 30,
+                imageUrl: "https://example.com/cargador-iphone.jpg"
+            },
+            {
+                name: "Cargador Samsung 25W",
+                description: "Cargador rápido con Power Delivery",
+                price: 22.0,
+                stock: 35,
+                imageUrl: "https://example.com/cargador-samsung.jpg"
+            },
+            {
+                name: "Cable USB-C 2m",
+                description: "Cable de carga rápida compatible",
+                price: 12.0,
+                stock: 50,
+                imageUrl: "https://example.com/cable-usbc.jpg"
+            },
+            {
+                name: "Cable Lightning 1m",
+                description: "Cable certificado Apple",
+                price: 18.0,
+                stock: 35,
+                imageUrl: "https://example.com/cable-lightning.jpg"
+            },
+            {
+                name: "Adaptador multi-puerto USB-C",
+                description: "Adaptador con HDMI, USB y Ethernet",
+                price: 22.0,
+                stock: 30,
+                imageUrl: "https://example.com/adaptador-usbc.jpg"
+            },
+
+            // Accesorios
+            {
+                name: "Protector de pantalla cristal",
+                description: "Cristal templado 9H para iPhone",
+                price: 8.0,
+                stock: 100,
+                imageUrl: "https://example.com/protector.jpg"
+            },
+            {
+                name: "Funda silicona iPhone",
+                description: "Funda resistente a caídas",
+                price: 15.0,
+                stock: 40,
+                imageUrl: "https://example.com/funda-silicona.jpg"
+            },
+            {
+                name: "Auriculares Bluetooth",
+                description: "Calidad de audio premium con cancelación de ruido",
+                price: 65.0,
+                stock: 20,
+                imageUrl: "https://example.com/auriculares-bt.jpg"
+            },
+            {
+                name: "Teclado Bluetooth",
+                description: "Teclado inalámbrico para smartphone y tablet",
+                price: 35.0,
+                stock: 15,
+                imageUrl: "https://example.com/teclado-bt.jpg"
+            }
+        ];
+
+        document.getElementById('seed-btn').addEventListener('click', async () => {
+            const status = document.getElementById('status');
+            status.textContent = 'Seeding products...';
+
+            try {
+                for (const product of products) {
+                    await addDoc(collection(db, 'products'), product);
+                    status.textContent += `\nProducto agregado: ${product.name}`;
+                }
+                status.textContent += '\n✅ Todos los productos han sido agregados a Firestore';
+            } catch (error) {
+                status.textContent = 'Error: ' + error.message;
+            }
+        });
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                // Redirect to login if not authenticated
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>
